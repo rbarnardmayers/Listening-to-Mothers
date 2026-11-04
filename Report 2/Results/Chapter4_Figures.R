@@ -100,8 +100,15 @@ r_svysummary(by = "RACE",
              data = filter(LTM_dsn, CURRREL_R %in% c("Married", "Committed Partner")))
 
 # PARTCURREMPLOY3
-# RACE 
 r_svysummary(#by = "CURREMPLOY", 
+  include = "PARTCURREMPLOY3", 
+  data = filter(LTM_dsn, 
+                CURRREL_R %in% c("Married", "Committed Partner") & 
+                  PARTCURREMPLOY %in% c("Yes, by someone else",
+                                        "Yes, self-employed") & 
+                  PARTCURREMPLOY3 != "I’d prefer not to answer"))
+# RACE FPLPROXY INCCAT
+r_svysummary(by = "INCCAT", 
   include = "PARTCURREMPLOY2", 
   data = filter(LTM_dsn, 
                 CURRREL_R %in% c("Married", "Committed Partner") & 
@@ -154,6 +161,18 @@ r_svysummary(include = c("PARTLEAVE_ONLY", "PARTLEAVE_SUM",
 # PAIDBENPN
 r_svysummary(by = "PTLEAVE",
              include = c("MATHOSP_ANY", "MATHOSPC2", "MATHOSPC3"))
+
+# PARTLEAVE_CAT and PAIDLEAVETOTAL_R_CAT
+r_svysummary(include = c("PARTLEAVE_CAT"), 
+             data = filter(LTM_dsn, PARTLEAVE1 %in% c("Completely paid", 
+                                                      "My spouse or partner used both paid and unpaid leave") & 
+                             Q2FIELD != "Standalone" & 
+                             PARTCURREMPLOY %in% c("Yes, by someone else", "Yes, self-employed")))
+
+r_svysummary(include = c("PAIDLEAVETOTAL_R_CAT"), 
+             data = filter(LTM_dsn, PTLEAVE == "Yes"))
+
+
 
 # ELSELEAVE
 r_svysummary(include = "ELSELEAVE", 

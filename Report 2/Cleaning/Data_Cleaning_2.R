@@ -120,6 +120,15 @@ LTM2 <- LTM2 %>%
                                        MATLEAVEC7 == 1 ~ "Other Leave",
                                      MATLEAVEC8 == 1 ~ NA,
                                      TRUE ~ "No Leave"),
+         CARESETTINGC3_PP = case_when(PPLOCAL == 1 & CARESETTINGC3 == 1 ~ "Community Health Center", 
+                                      PPLOCAL == 2 & CARESETTINGC3 == 1 ~ "Not selected",
+                                      CARESETTINGC3 == 0 ~ "Not selected"),
+         CARESETTINGC4_PP = case_when(PPLOCAL == 1 & CARESETTINGC4 == 1 ~ "County or local health department clinic", 
+                                      PPLOCAL == 2 & CARESETTINGC4 == 1 ~ "Not selected",
+                                      CARESETTINGC4 == 0 ~ "Not selected"),
+         CHC_PP = case_when(CHC == "Community Health Center/DPH" & PPLOCAL == 1 ~ "Community Health Center/DPH",
+                            CHC == "Community Health Center/DPH" & PPLOCAL == 2 ~ "Neither", 
+                            CHC != "Community Health Center/DPH" ~ "Neither"),
          IDEALLEAVE_R = case_when(IDEALLEAVE > 9990 ~ NA, 
                                   IDEALLEAVE >= 13 ~ "More than 1 year", 
                                   TRUE ~ as.character(IDEALLEAVE)),
@@ -543,7 +552,8 @@ LTM2 <- LTM2 %>%
                                 TRUE ~ 0),
          CURRFEEDC1_R = case_when(CURRFEEDC1 == 1 ~ "Breast milk",
                                   CURRFEEDC1 == 0 & Q2FIELD == 3 ~ "Not selected", 
-                                  CURRFEEDC1 == 0 & CURRENTFEEDC1 == 0 ~ "Not selected"),
+                                  CURRFEEDC1 == 0 ~ "Not selected", 
+                                  CURRENTFEEDC1 == 0 ~ "Not selected"),
          CURRFEED_ONLY = case_when(CURRFEEDC1 == 1 & CURRFEEDC2 == 0 & 
                                      CURRFEEDC3 == 0 & CURRFEEDC4 == 0 ~ "Breastmilk Only", 
                                    CURRFEEDC1 == 1 & (CURRFEEDC2 == 1 |
@@ -657,8 +667,12 @@ LTM2 <- LTM2 %>%
          PARTLEAVE = as.numeric(PARTLEAVE)/5,
          ELSELEAVE = as.numeric(ELSELEAVE)/5,
          PARTLEAVE_NONE = case_when(PARTLEAVE == 0 ~ "No time off", 
-                                    PARTLEAVE > 0 ~ "Some time off")
-         
+                                    PARTLEAVE > 0 ~ "Some time off"),
+         PARTLEAVE_CAT = case_when(PARTLEAVE == 0 ~ "None", 
+                                   PARTLEAVE <= 2 ~ "1 day - 2 weeks off", 
+                                   PARTLEAVE <= 4 ~ "2 - 4 weeks off", 
+                                   PARTLEAVE <= 6 ~ "4 - 6 weeks off", 
+                                   PARTLEAVE > 6 ~ "More than 6 weeks off")
   ) %>% 
   rowwise() %>% 
   mutate(ANYMISTREAT_OB = sum(THREATC1, SHOUTC1, SHAREPRIVC1,
@@ -820,7 +834,12 @@ LTM2 <- LTM2 %>%
                                   PTLEAVE == 2 ~ "No"),
          PARTLEAVE_ANY = case_when(PARTLEAVETYPEC5 == 1 ~ "Paid maternal leave program",
                                    PARTLEAVETYPEC5 == 0 ~ "No",
-                                   PARTLEAVE1 == 2 ~ "No")
+                                   PARTLEAVE1 == 2 ~ "No"),
+         PAIDLEAVETOTAL_R_CAT = case_when(PAIDLEAVETOTAL_R == 0 ~ "None", 
+                                          PAIDLEAVETOTAL_R <= 2 ~ "1 day - 2 weeks off", 
+                                          PAIDLEAVETOTAL_R <= 4 ~ "2 - 4 weeks off", 
+                                          PAIDLEAVETOTAL_R <= 6 ~ "4 - 6 weeks off", 
+                                          PAIDLEAVETOTAL_R > 6 ~ "More than 6 weeks off")
          
          
   )

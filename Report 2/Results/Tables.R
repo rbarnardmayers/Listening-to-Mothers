@@ -39,7 +39,11 @@ r_svysummary(by = "TIME_SINCE_BIRTH_HALF_2",
              include = c("CURRFEEDC1", 
                          "CURRFEEDC2",
                          "CURRFEEDC3", 
-                         "CURRFEEDC4"))
+                         "CURRFEEDC4"), 
+             data = filter(LTM_dsn, (Q2FIELD == "Standalone" & 
+                                       FEED1WEEKC1 == "Breast milk") |
+                             (Q2FIELD != "Standalone" & 
+                                CURRENTFEEDC1 == "Breast milk")))
 
 
 # Table 4.preg status
@@ -196,4 +200,36 @@ r_svysummary(include = c(paste0("RESOURCEVALUE_A", 1:12),
 
 r_svysummary(include = "RESOURCEVALUE_A1",
              data = filter(LTM_dsn, Q2FIELD == "Original Fielding"))
+
+
+# APPENDIX ---- 
+LTM_appendix %>% 
+  tbl_summary(include = c("AGE_R", "RACE_R", "BIRTHCOUNTRY","NUM_BIRTH1",
+                          "EDUCAT","INSURANCE", "PRENAT_TIME",
+                          "BIRTHATTEND",
+                          "xMODE1", "VAGASSIST", "xMODE2",
+                          "CSECTIONTYPE", "PRETERM",
+                          "BW_CAT", "MEDINDUCE", "LABORINTC3", "EPIST"), 
+              statistic = list(all_continuous() ~ "{mean}",
+                               all_categorical() ~ "{p}"),
+              digits = list(BW_CAT = 3))
+
+LTM_adsn <- LTM_appendix %>%
+  as_survey_design(weight = FINALWT, id = 1)
+
+LTM_adsn %>% 
+  tbl_svysummary(include = c("AGE_R", "RACE_R", "BIRTHCOUNTRY","NUM_BIRTH1",
+                             "EDUCAT","INSURANCE", "PRENAT_TIME",
+                             "BIRTHATTEND",
+                             "xMODE1", "VAGASSIST", "xMODE2",
+                             "CSECTIONTYPE", "PRETERM",
+                             "BW_CAT", "MEDINDUCE", "LABORINTC3", "EPIST"), 
+                 statistic = list(all_continuous() ~ "{mean}",
+                                  all_categorical() ~ "{p}"),
+                 digits = list(BIRTHATTEND = 3,
+                               xMODE2 = 3))
+
+
+
+
 
