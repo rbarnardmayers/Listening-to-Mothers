@@ -2,6 +2,8 @@
 library(readxl)
 LTM_raw <- read_excel("~/Desktop/LTM Original Data/Q1 Unweighted.xlsx")
 
+source("~/Documents/2025-2026/LTM/Listening-to-Mothers/Report 2/Cleaning/ApplyDictionary.R")
+source("~/Documents/2025-2026/LTM/Listening-to-Mothers/Report 1/Cleaning/ApplyDictionary2.R")
 
 # Results ----
 # Run report 2 code but comment out line 7 (subset(MDID2))
@@ -161,6 +163,25 @@ r_svysummary(include = "LABCSEC",
 r_svysummary(by = "RACE", 
              include = "LABCSEC", 
              data = filter(LTM_dsn, CSECTIONTYPE == "Unplanned"))
+
+r_svysummary(by = "RACE",
+             include = c("QUALCARE", "QUALCARE_R"), 
+             data = filter(LTM_dsn, Source == "ABS - Original Fielding" & 
+                             Q2Source == "Email Recruit - Original Fielding"))
+
+r_svysummary(by = "RACE",
+             include = c("TRUSTTEAM"), 
+             data = filter(LTM_dsn, Source == "ABS - Original Fielding" & 
+                             Q2Source == "Email Recruit - Original Fielding"))
+
+r_svysummary(by = "RACE",
+             include = c("ERRORCONCERN_A4"), 
+             data = filter(LTM_dsn, Source == "ABS - Original Fielding" & 
+                             Q2Source == "Email Recruit - Original Fielding"))
+
+
+table(LTM_final$RACEC3, LTM_final$Q2FIELD, useNA = "always")
+
 
 
 

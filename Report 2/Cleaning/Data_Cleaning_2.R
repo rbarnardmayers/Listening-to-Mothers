@@ -617,6 +617,9 @@ LTM2 <- LTM2 %>%
                              is.na(BFEXC) ~ NA,
                              TRUE ~ BFEXC), # Q2 BF Exclusive as numeric 
          BFEXC_R_M = BFEXC_R/4.3,
+         BFANY_R = case_when(Q2FIELD == 3 ~ BFANY, 
+                             Q2FIELD %in% c(1,2) ~ WEAN_MONTHS),
+         BFANY_R = as.character(BFANY_R),
          EXCLUSIVEBFR = case_when(EXCLUSIVEBF == 99999 ~ NA, 
                                   EXCLUSIVEBF == 99 ~ NA, 
                                   TRUE ~ EXCLUSIVEBF), # Q1 BF Exclusive as numeric
@@ -666,13 +669,18 @@ LTM2 <- LTM2 %>%
          VACLEAVE = as.numeric(VACLEAVE)/5,
          PARTLEAVE = as.numeric(PARTLEAVE)/5,
          ELSELEAVE = as.numeric(ELSELEAVE)/5,
+         OTHERLEAVE = as.numeric(OTHERLEAVE)/5,
          PARTLEAVE_NONE = case_when(PARTLEAVE == 0 ~ "No time off", 
                                     PARTLEAVE > 0 ~ "Some time off"),
          PARTLEAVE_CAT = case_when(PARTLEAVE == 0 ~ "None", 
                                    PARTLEAVE <= 2 ~ "1 day - 2 weeks off", 
                                    PARTLEAVE <= 4 ~ "2 - 4 weeks off", 
                                    PARTLEAVE <= 6 ~ "4 - 6 weeks off", 
-                                   PARTLEAVE > 6 ~ "More than 6 weeks off")
+                                   PARTLEAVE > 6 ~ "More than 6 weeks off"),
+         PAIDLEAVE_NAs = case_when(is.na(FLEXLEAVE) & is.na(SICKLEAVE) & 
+                                     is.na(VACLEAVE) & is.na(STDLEAVE) & 
+                                     is.na(PAIDLEAVETIME) & is.na(OTHERLEAVE) ~ "Yes",
+                                   TRUE ~ "No")
   ) %>% 
   rowwise() %>% 
   mutate(ANYMISTREAT_OB = sum(THREATC1, SHOUTC1, SHAREPRIVC1,
@@ -754,7 +762,9 @@ LTM2 <- LTM2 %>%
          RESOURCEVALUE2_A10R = case_when(RESOURCEVALUE2_A10 == 4 ~ "No Use", 
                                          RESOURCEVALUE2_A10 %in% c(1,2,3) ~ "Used"),
          PAIDLEAVETOTAL_R = sum(FLEXLEAVE, SICKLEAVE, VACLEAVE, 
-                                STDLEAVE, PAIDLEAVETIME, na.rm = T)
+                                STDLEAVE, PAIDLEAVETIME, na.rm = T),
+         PAIDLEAVETOTAL_R2 = sum(FLEXLEAVE, SICKLEAVE, VACLEAVE, 
+                                STDLEAVE, PAIDLEAVETIME, OTHERLEAVE, na.rm = T),
   )
 
 LTM2 <- LTM2 %>% 
@@ -835,11 +845,13 @@ LTM2 <- LTM2 %>%
          PARTLEAVE_ANY = case_when(PARTLEAVETYPEC5 == 1 ~ "Paid maternal leave program",
                                    PARTLEAVETYPEC5 == 0 ~ "No",
                                    PARTLEAVE1 == 2 ~ "No"),
-         PAIDLEAVETOTAL_R_CAT = case_when(PAIDLEAVETOTAL_R == 0 ~ "None", 
-                                          PAIDLEAVETOTAL_R <= 2 ~ "1 day - 2 weeks off", 
-                                          PAIDLEAVETOTAL_R <= 4 ~ "2 - 4 weeks off", 
-                                          PAIDLEAVETOTAL_R <= 6 ~ "4 - 6 weeks off", 
-                                          PAIDLEAVETOTAL_R > 6 ~ "More than 6 weeks off")
+         PAIDLEAVETOTAL_R_CAT = case_when(PAIDLEAVETOTAL_R2 == 0 & PAIDLEAVE_NAs == "No" ~ "None", 
+                                          PAIDLEAVETOTAL_R2 <= 2 ~ "1 day - 2 weeks off", 
+                                          PAIDLEAVETOTAL_R2 <= 4 ~ "2 - 4 weeks off", 
+                                          PAIDLEAVETOTAL_R2 <= 6 ~ "4 - 6 weeks off", 
+                                          PAIDLEAVETOTAL_R2 <= 12 ~ "6 - 12 weeks",
+                                          PAIDLEAVETOTAL_R2 <= 18~ "12 - 18 weeks", 
+                                          PAIDLEAVETOTAL_R2 > 18 ~ "More than 18 weeks")
          
          
   )

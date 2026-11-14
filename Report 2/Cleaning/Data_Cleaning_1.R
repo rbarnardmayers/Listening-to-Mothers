@@ -106,7 +106,7 @@ LTM1 <- convert.miss(LTM1, c('THREATC1', 'SHOUTC1', 'SHAREPRIVC1',
                              'PARTLEAVETYPEC5', 'PARTLEAVETYPEC6', 'PARTLEAVETYPEC7',
                              'FLEXLEAVE', 'SICKLEAVE', 'VACLEAVE', "PAIDLEAVETIME", 
                              "STDLEAVE"), 99999)
-LTM1 <- convert.miss(LTM1, c('BFANY', "PARTLEAVE", 'FLEXLEAVE', 'SICKLEAVE',
+LTM1 <- convert.miss(LTM1, c('BFANY', "PARTLEAVE", 'FLEXLEAVE', 'SICKLEAVE','OTHERLEAVE',
                              'VACLEAVE', "PAIDLEAVETIME", "STDLEAVE"),9999)
 
 # LTM1 <- convert.miss(LTM1, c("COSTMOM1"), 999999999999)
