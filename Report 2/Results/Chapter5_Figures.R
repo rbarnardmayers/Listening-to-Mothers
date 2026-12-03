@@ -60,6 +60,7 @@ r_svysummary(by = "ENGPROFSIMP",
 r_svysummary(by = "INTERPRET_R",
              include = "INTERPRET1_R", 
              data = filter(LTM_dsn, LANGHOMEC1 == "Not selected"))
+
 # FIG 5.8 ERRORCONCERN ----
 r_svysummary(include = c('ERRORCONCERN_A1_R', 'ERRORCONCERN_A2_R',
                          'ERRORCONCERN_A3_R', 'ERRORCONCERN_A4_R',
@@ -75,6 +76,12 @@ r_svysummary(by = "RESPONSIBTIER",
              include = c('ERRORCONCERN_A1_R', 'ERRORCONCERN_A2_R',
                          'ERRORCONCERN_A3_R', 'ERRORCONCERN_A4_R',
                          'ERRORCONCERN_A5_R'))
+# RACE 
+r_svysummary(by = "RACE",
+             include = c('ERRORCONCERN_A1', 'ERRORCONCERN_A2',
+                         'ERRORCONCERN_A3', 'ERRORCONCERN_A4',
+                         'ERRORCONCERN_A5'))
+
 # FIG 5.9 CTJUDGE ----
 r_svysummary(include = c("CTJUDGEC1", "CTJUDGEC2", "CTJUDGEC3", "CTJUDGEC4",
                          'CTJUDGEC5', 'CTJUDGEC6', 'CTJUDGEC7','CTJUDGEC8',
@@ -131,7 +138,13 @@ r_svysummary(by = "RACE",
 r_svysummary(include = c('DRUGTESTC1', 'DRUGTESTC2', 'DRUGTESTC3',
                          'DRUGTESTC4', 'DRUGTESTC5', 'DRUGTESTC6', 
                          'DRUGTESTC7', 'DRUGTESTC8', 'DRUGTESTC9'))
+
 # FIG 5.14 CPS Flowchart PPT ----
+count_svysummary(include = "REPORT2", data = filter(LTM_dsn, REPORT == "Yes, I was concerned"))
+count_svysummary(include = "REPORT3", data = filter(LTM_dsn,  REPORT == "Yes, I was concerned" & 
+                                                      REPORT2 == "Yes, someone reported me to authorities"))
+count_svysummary(include = "REPORT4")
+
 r_svysummary(by = "REPORT", 
              include = "REPORT2", 
              data = filter(LTM_dsn, 
@@ -167,14 +180,14 @@ r_svysummary(by = "RACE",
                          "CAREDIST_AVG_20"))
 # FIG 5.18 HOSPDISTANCE ----
 r_svysummary(by = "URBANICITY2",
-             include = "HOSPDISTANCE")
-
-summary(LTM_final$HOSPTIME_R)
+             include = c("HOSPDISTANCE", "HOSPTIME_R"))
 
 r_svysummary(by = "URBANICITY2",
-             include = "HOSPTIME_R")
+             include = c("xHOSPDISTANCE", "xHOSPTIME"))
+
 # FIG 5.19 HOSPTIME ----
 r_svysummary(include = "xHOSPTIME")
+
 # FIG 5.20 INSURGAP ----
 # RACE INSURANCE DISABILITY MARRIED AGE4
 r_svysummary(by = "RACE", 

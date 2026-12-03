@@ -33,10 +33,13 @@ r_svysummary(include = c("STDLEAVE1_R", "PAIDLEAVEPAY_R"),
 
 
 # FIG 4.7 WEEKS OF LEAVE ----
-r_svysummary(include = c('FLEXLEAVE', 'SICKLEAVE', 'VACLEAVE', 
-                         'STDLEAVE', 'PAIDLEAVETIME', 'PAIDLEAVETOTAL_R'), 
-             data = filter(LTM_dsn, PTLEAVE == "Yes"))
+# r_svysummary(include = c('FLEXLEAVE', 'SICKLEAVE', 'VACLEAVE', 
+#                          'STDLEAVE', 'PAIDLEAVETIME', 'PAIDLEAVETOTAL_R'), 
+#              data = filter(LTM_dsn, PTLEAVE == "Yes"))
 
+r_svysummary(include ="PAIDLEAVETOTAL_R_CAT", 
+             data = filter(LTM_dsn, PTLEAVE == "Yes" & 
+                             PAIDLEAVETOTAL_R_CAT != "None"))
 
 # FIG 4.8 DUTIES ----
 r_svysummary(include = "DUTIES", 
@@ -56,20 +59,28 @@ r_svysummary(by = "RACE",
                              PARTEMPLOY != "I’d prefer not to answer"))
 
 # FIG 4.10 PARTLEAVETYPE ----
-r_svysummary(#by = 'PARTEMPLOY', 
-  include = c("PARTLEAVETYPEC1","PARTLEAVETYPEC2","PARTLEAVETYPEC3",
-              "PARTLEAVETYPEC4","PARTLEAVETYPEC5","PARTLEAVETYPEC6",
-              "PARTLEAVETYPEC7"), 
-  data = filter(LTM_dsn, PARTLEAVE1 %in% c("Completely paid", 
-                                           "My spouse or partner used both paid and unpaid leave") & 
-                  Q2FIELD != "Standalone" & 
-                  PARTCURREMPLOY %in% c("Yes, by someone else", "Yes, self-employed")))
+# PARTEMPLOY PARTCURREMPLOY
+r_svysummary(include = "PARTLEAVE_CAT", 
+             data = filter(LTM_dsn, PARTLEAVE1 %in% c("Completely paid", 
+                                                      "My spouse or partner used both paid and unpaid leave") & 
+                             Q2FIELD != "Standalone" & 
+                             PARTEMPLOY %in% c("Yes, by someone else", 
+                                               "Yes, self-employed")))
 
-r_svysummary(include = "PARTLEAVETYPEC5", 
-             data = filter(LTM_dsn, PARTCURREMPLOY%in% c("Yes, by someone else", 
-                                                         "Yes, self-employed") & 
-                             PARTLEAVE1 %in% c("Completely paid",
-                                               "My spouse or partner used both paid and unpaid leave")))
+r_svysummary(include = "PARTLEAVE",
+             data = filter(LTM_dsn, #PARTLEAVE1 %in% c("Completely paid", 
+                           #"My spouse or partner used both paid and unpaid leave") & 
+                           Q2FIELD != "Standalone" & 
+                             PARTEMPLOY %in% c("Yes, by someone else", 
+                                               "Yes, self-employed")))
+r_svysummary(include = c("PARTLEAVETYPEC1","PARTLEAVETYPEC2","PARTLEAVETYPEC3",
+                         "PARTLEAVETYPEC4","PARTLEAVETYPEC5","PARTLEAVETYPEC6",
+                         "PARTLEAVETYPEC7"),
+             data = filter(LTM_dsn, PARTLEAVE1 %in% c("Completely paid",
+                                                      "My spouse or partner used both paid and unpaid leave") &
+                             Q2FIELD != "Standalone" &
+                             PARTEMPLOY %in% c("Yes, by someone else", "Yes, self-employed")))
+
 
 # Among no mat leave programs
 r_svysummary(include = c("PARTLEAVE_ONLY", "PARTLEAVE_SUM", 
@@ -78,7 +89,7 @@ r_svysummary(include = c("PARTLEAVE_ONLY", "PARTLEAVE_SUM",
                          "PARTLEAVETYPEC7"), 
              data = filter(LTM_dsn, PARTLEAVE1 %in% c("Completely paid",
                                                       "My spouse or partner used both paid and unpaid leave") & 
-                             PARTCURREMPLOY == "Yes, by someone else" &
+                             PARTEMPLOY == "Yes, by someone else" &
                              PARTLEAVETYPEC5 != "Paid parental leave (other than sick, vacation, flex, or short-term disability time)"))
 
 # Among  mat leave programs
@@ -90,9 +101,6 @@ r_svysummary(include = c("PARTLEAVE_ONLY", "PARTLEAVE_SUM",
                                                       "My spouse or partner used both paid and unpaid leave") & 
                              PARTCURREMPLOY == "Yes, by someone else" &
                              PARTLEAVETYPEC5 == "Paid parental leave (other than sick, vacation, flex, or short-term disability time)"))
-
-
-
 
 # FIG 4.11 ELSELEAVE ----
 r_svysummary(include = "ELSELEAVE", 
@@ -230,8 +238,8 @@ r_svysummary(#by = "CURREMPLOY",
                   PARTCURREMPLOY3 != "I’d prefer not to answer"))
 
 # FIG 4.26 PARTCURREMPLOY2 ----
-# RACE FPLPROXY INCCAT
-r_svysummary(by = "INCCAT", 
+# RACE FPLPROXY INCCAT INCCAT_R
+r_svysummary(by = "INCCAT_R", 
              include = "PARTCURREMPLOY2", 
              data = filter(LTM_dsn, 
                            CURRREL_R %in% c("Married", "Committed Partner") & 
@@ -239,6 +247,9 @@ r_svysummary(by = "INCCAT",
                                                    "Yes, self-employed") & 
                              PARTCURREMPLOY2 != "I’d prefer not to answer"))
 
-
+LTM_final %>% subset(CURRREL_R %in% c("Married", "Committed Partner") & 
+                       PARTCURREMPLOY %in% c("Yes, by someone else",
+                                             "Yes, self-employed") & 
+                       PARTCURREMPLOY2 != "I’d prefer not to answer") %>% nrow()
 
 

@@ -32,3 +32,61 @@ r_svysummary(include = c('RESOURCETRUST_A1', 'RESOURCETRUST_A2', 'RESOURCETRUST_
 r_svysummary(include = "ANYCOVIDVAC")
 
 
+# BF FOR ----
+
+count_svysummary(include = "FEED1WEEK_ONLY",
+                 data = filter(LTM_dsn, TIME_SINCE_BIRTH_MONTH >= 6))
+# 1933868.3065
+# staisfied overall: 704818.9523/1933868.3065
+# 0.3644607
+count_svysummary(include = "BFEXCSAT",
+                 data = filter(LTM_dsn, TIME_SINCE_BIRTH_MONTH >= 6))
+# yes: 677604.4643/1933868.3065
+# 0.3503881
+
+count_svysummary(include = "BFEXCSAT", 
+                 data = filter(LTM_dsn, 
+                               TIME_SINCE_BIRTH_MONTH >= 6 & 
+                                 BFEXC_R2c %in% c('0','1','2','3','4','5')))
+# yes: 202862.5015/1933868.3065
+# 0.1048999
+count_svysummary(include = "BFEXCSAT", 
+                 data = filter(LTM_dsn, 
+                               TIME_SINCE_BIRTH_MONTH >= 6 & 
+                                 BFEXC_R2c %in% c('6', '7','8', '9', '10', '11', 
+                                                  '12', '13', '14', '15', '16')))
+# yes: 334821.6617/1933868.3065
+# 0.1731357
+
+# Any BF
+count_svysummary(include = "FEED1WEEKC1",
+                 data = filter(LTM_dsn, TIME_SINCE_BIRTH_MONTH >= 12 & 
+                                 Q2FIELD == "Standalone"))
+# 314650.9894
+# satisfied overall 196210.9265
+count_svysummary(include = "BFANYSAT", 
+                 data = filter(LTM_dsn, TIME_SINCE_BIRTH_MONTH >= 12 & 
+                                 Q2FIELD == "Standalone"))
+# satisfied : 149304.6486/314650.9894
+# 0.4745088
+
+count_svysummary(include = "BFANYSAT", 
+                 data = filter(LTM_dsn, TIME_SINCE_BIRTH_MONTH >= 12 & 
+                                 Q2FIELD == "Standalone" &
+                                 BFANY_R %in% c('1','2','3','4','5','6','7','8',
+                                                '9','10','11','12')))
+# yes: 109987.0723/314650.9894
+# 0.3495526
+# 171 people 
+
+count_svysummary(include = "BFANYSAT", 
+                 data = filter(LTM_dsn, TIME_SINCE_BIRTH_MONTH >= 12 & 
+                                 Q2FIELD == "Standalone" & 
+                                 BFANY_R %in% c('13', '14', '15', '16', '17', 
+                                                '18', '19', '20', '21', '22', 
+                                                '24', '25', '26', '30', '36')))
+# 35633.9712 /314650.9894
+# 11% 
+# 45 people
+
+

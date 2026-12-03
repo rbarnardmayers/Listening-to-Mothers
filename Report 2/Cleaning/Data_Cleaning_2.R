@@ -3,7 +3,10 @@ source("~/Documents/2025-2026/LTM/Listening-to-Mothers/Report 2/Cleaning/CS_Type
 source("~/Documents/2025-2026/LTM/Listening-to-Mothers/Report 2/Cleaning/Dates2.R")
 
 LTM2 <- LTM2 %>% 
-  mutate(INSURBABY = case_when(INSURBABYC1 == 1 & INSURBABYC2 == 0 ~ "Private", 
+  mutate(INCCAT_R = case_when(INCCAT %in% c(1,2) ~ "< $50k", 
+                              INCCAT %in% c(3,4) ~ "< $100k", 
+                              INCCAT %in% c(5,6) ~ "$100k +"),
+         INSURBABY = case_when(INSURBABYC1 == 1 & INSURBABYC2 == 0 ~ "Private", 
                                INSURBABYC2 == 1 & INSURBABYC1 == 0 ~ "Medicaid"), 
          BILLED_MOM_0 = case_when(COSTMOM == 0 ~ "$0", 
                                   COSTMOM > 0 & COSTMOM < 9999990 ~ "> $0", 
@@ -616,14 +619,14 @@ LTM2 <- LTM2 %>%
          BFEXC_R = case_when(BFEXC >= 9997 ~ NA, 
                              is.na(BFEXC) ~ NA,
                              TRUE ~ BFEXC), # Q2 BF Exclusive as numeric 
-         BFEXC_R_M = BFEXC_R/4.3,
+         BFEXC_R_M = floor(BFEXC_R/4.3),
          BFANY_R = case_when(Q2FIELD == 3 ~ BFANY, 
                              Q2FIELD %in% c(1,2) ~ WEAN_MONTHS),
          BFANY_R = as.character(BFANY_R),
          EXCLUSIVEBFR = case_when(EXCLUSIVEBF == 99999 ~ NA, 
                                   EXCLUSIVEBF == 99 ~ NA, 
                                   TRUE ~ EXCLUSIVEBF), # Q1 BF Exclusive as numeric
-         EXCLUSIVEBFR_M = EXCLUSIVEBFR/4.3,
+         EXCLUSIVEBFR_M = floor(EXCLUSIVEBFR/4.3),
          BFEXC_R2 = case_when(Q2FIELD == "#NULL!" & # Only in Q1, bf excl at week 1,  at time of q1  not
                                 FEED1WEEK_ONLY == "Breastmilk" & 
                                 CURRENTFEED_ONLY != "Breastmilk" ~ EXCLUSIVEBFR_M,
@@ -636,7 +639,7 @@ LTM2 <- LTM2 %>%
                               Q2FIELD == 3 & 
                                 FEED1WEEK_ONLY == "Breastmilk" & 
                                 CURRFEED_ONLY == "Not Breastmilk Only" ~ BFEXC_R_M),
-         BFEXC_R2c = as.character(round(BFEXC_R2)),
+         BFEXC_R2c = as.character(BFEXC_R2),
          # TIME_SINCE_BIRTH_MONTH_q1q2 = case_when(Q2FIELD %in% c(1, 2) & # in q1 and q2, stopped BF in q1
          #                                     FEED1WEEK_ONLY == "Breastmilk" & 
          #                                     CURRENTFEED_ONLY != "Breastmilk" ~ TIME_SINCE_BIRTH_MONTH2_Q1,
