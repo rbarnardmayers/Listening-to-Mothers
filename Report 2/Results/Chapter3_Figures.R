@@ -200,28 +200,12 @@ count_svysummary(#by = "BFEXCSAT",
 
 # FIG. 3.31b 
 count_svysummary(include = "FEED1WEEKC1",
-                 data = filter(LTM_dsn, TIME_SINCE_BIRTH_MONTH >= 12))
+                 data = filter(LTM_dsn, TIME_SINCE_BIRTH_MONTH >= 6))
 
-raw_svysummary(include = "BFANY_R", 
-               data = filter(LTM_dsn, TIME_SINCE_BIRTH_MONTH >= 12))
+count_svysummary(include = "BFANY_R", 
+               data = filter(LTM_dsn, TIME_SINCE_BIRTH_MONTH >= 6))
 
-# SASTISFACTION
-r_svysummary(include = "BFEXCSAT", 
-             data = filter(LTM_dsn, 
-                           TIME_SINCE_BIRTH_MONTH >= 6 &
-                             FEED1WEEK_ONLY == "Breastmilk" & 
-                             (CURRFEEDC2 == "Formula" | 
-                                CURRFEEDC3 == "Other liquids (e.g., cow’s milk, juice)" | 
-                                CURRFEEDC4 == "Solid food")))
 
-r_svysummary(include = "BFANYSAT", 
-             data = filter(LTM_dsn, 
-                           TIME_SINCE_BIRTH_MONTH >= 12 & 
-                           FEED1WEEKC1 == "Breast milk" & 
-                             Q2FIELD == "Standalone" & 
-                             (CURRFEEDC2 == "Formula" | 
-                                CURRFEEDC3 == "Other liquids (e.g., cow’s milk, juice)" | 
-                                CURRFEEDC4 == "Solid food")))
 
 
 # FIG 3.32 INFEED STOP ----

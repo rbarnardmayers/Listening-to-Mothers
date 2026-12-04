@@ -131,7 +131,7 @@ r_svysummary(include = c("JUDGEEFFECTC1", 'JUDGEEFFECTC2', 'JUDGEEFFECTC3',
 
 # FIG 5.12 FITPARENT ----
 # RACE INSURANCE PARITY DISABILITY MARRIED
-r_svysummary(by = "RACE",
+r_svysummary(#by = "RACE",
              include = "FITPARENT")
 
 # FIG 5.13 DRUGTEST ----
@@ -141,22 +141,33 @@ r_svysummary(include = c('DRUGTESTC1', 'DRUGTESTC2', 'DRUGTESTC3',
 
 # FIG 5.14 CPS Flowchart PPT ----
 count_svysummary(include = "REPORT2", data = filter(LTM_dsn, REPORT == "Yes, I was concerned"))
-count_svysummary(include = "REPORT3", data = filter(LTM_dsn,  REPORT == "Yes, I was concerned" & 
+count_svysummary(include = "REPORT3", data = filter(LTM_dsn,  
+                                                    REPORT == "Yes, I was concerned" & 
                                                       REPORT2 == "Yes, someone reported me to authorities"))
-count_svysummary(include = "REPORT4")
-
-r_svysummary(by = "REPORT", 
-             include = "REPORT2", 
+count_svysummary(include = "REPORT4", 
              data = filter(LTM_dsn, 
-                           REPORT2 != "I’d prefer not to answer"))
+                           REPORT == "Yes, I was concerned" & 
+                           REPORT2 == "Yes, someone reported me to authorities" & 
+                             REPORT3 == "Yes, there was an investigation"))
+
+
+r_svysummary(include = "REPORT", 
+             data = filter(LTM_dsn, 
+                           REPORT != "I’d prefer not to answer")) 
+
+r_svysummary(include = "REPORT2", 
+             data = filter(LTM_dsn, 
+                           REPORT == "Yes, I was concerned" & 
+                             REPORT2 != "I’d prefer not to answer"))
 
 r_svysummary(include = "REPORT3", 
-             data = filter(LTM_dsn, 
+             data = filter(LTM_dsn, REPORT == "Yes, I was concerned" &
                            REPORT2 == "Yes, someone reported me to authorities" & 
                              REPORT3 != "I’d prefer not to answer"))
 
 r_svysummary(include = "REPORT4", 
              data = filter(LTM_dsn, 
+                           REPORT == "Yes, I was concerned" &
                            REPORT2 == "Yes, someone reported me to authorities" & 
                              REPORT3 == "Yes, there was an investigation"))
 

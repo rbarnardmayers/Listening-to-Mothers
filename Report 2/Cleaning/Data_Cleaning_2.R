@@ -852,9 +852,11 @@ LTM2 <- LTM2 %>%
                                           PAIDLEAVETOTAL_R2 <= 2 ~ "1 day - 2 weeks off", 
                                           PAIDLEAVETOTAL_R2 <= 4 ~ "2 - 4 weeks off", 
                                           PAIDLEAVETOTAL_R2 <= 6 ~ "4 - 6 weeks off", 
-                                          PAIDLEAVETOTAL_R2 <= 12 ~ "6 - 12 weeks",
-                                          PAIDLEAVETOTAL_R2 <= 18~ "12 - 18 weeks", 
-                                          PAIDLEAVETOTAL_R2 > 18 ~ "More than 18 weeks")
+                                          PAIDLEAVETOTAL_R2 <= 8 ~ "6 - 8 weeks",
+                                          PAIDLEAVETOTAL_R2 <= 10 ~ "8 - 10 weeks",
+                                          PAIDLEAVETOTAL_R2 <= 12 ~ "10 - 12 weeks",
+                                          PAIDLEAVETOTAL_R2 <= 16 ~ "12 - 16 weeks",
+                                          PAIDLEAVETOTAL_R2 > 16 ~ "More than 16 weeks")
          
          
   )

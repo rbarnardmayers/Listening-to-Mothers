@@ -16,23 +16,7 @@ r_svysummary(by = "MARRIED",
              data = filter(LTM_dsn, EMPLOY %in% c("Yes, by someone else", 
                                                   "Yes, self-employed")))
 
-# FIG 4.4 MATLEAVE ----
-r_svysummary(include = c("MATLEAVEC1","MATLEAVEC2","MATLEAVEC3",
-                         "MATLEAVEC4","MATLEAVEC5","MATLEAVEC6",
-                         "MATLEAVEC7"), 
-             data = filter(LTM_dsn, PTLEAVE == "Yes"))
-
-# FIG 4.5 MATHOSP_PAIDLEAVE ----
-# PAIDBENPN PTLEAVE
-r_svysummary(by = "PTLEAVE",
-             include = c("MATHOSP_ANY", "MATHOSPC2", "MATHOSPC3"))
-
-# FIG 4.6 STDLEAVE1 & FMLA ----
-r_svysummary(include = c("STDLEAVE1_R", "PAIDLEAVEPAY_R"), 
-             data = filter(LTM_dsn, MATLEAVEC4 != "Not selected"))
-
-
-# FIG 4.7 WEEKS OF LEAVE ----
+# FIG 4.4 WEEKS OF LEAVE ----
 # r_svysummary(include = c('FLEXLEAVE', 'SICKLEAVE', 'VACLEAVE', 
 #                          'STDLEAVE', 'PAIDLEAVETIME', 'PAIDLEAVETOTAL_R'), 
 #              data = filter(LTM_dsn, PTLEAVE == "Yes"))
@@ -40,6 +24,24 @@ r_svysummary(include = c("STDLEAVE1_R", "PAIDLEAVEPAY_R"),
 r_svysummary(include ="PAIDLEAVETOTAL_R_CAT", 
              data = filter(LTM_dsn, PTLEAVE == "Yes" & 
                              PAIDLEAVETOTAL_R_CAT != "None"))
+
+# FIG 4.5 MATLEAVE ----
+r_svysummary(include = c("MATLEAVEC1","MATLEAVEC2","MATLEAVEC3",
+                         "MATLEAVEC4","MATLEAVEC5","MATLEAVEC6",
+                         "MATLEAVEC7"), 
+             data = filter(LTM_dsn, PTLEAVE == "Yes"))
+
+# FIG 4.6 MATHOSP_PAIDLEAVE ----
+# PAIDBENPN PTLEAVE
+r_svysummary(by = "PTLEAVE",
+             include = c("MATHOSP_ANY", "MATHOSPC2", "MATHOSPC3"))
+
+# FIG 4.7 STDLEAVE1 & FMLA ----
+r_svysummary(include = c("STDLEAVE1_R", "PAIDLEAVEPAY_R"), 
+             data = filter(LTM_dsn, MATLEAVEC4 != "Not selected"))
+
+
+
 
 # FIG 4.8 DUTIES ----
 r_svysummary(include = "DUTIES", 
@@ -68,7 +70,9 @@ r_svysummary(include = "PARTLEAVE_CAT",
                                                "Yes, self-employed")))
 
 r_svysummary(include = "PARTLEAVE",
-             data = filter(LTM_dsn, #PARTLEAVE1 %in% c("Completely paid", 
+             data = filter(LTM_dsn, 
+                           PARTLEAVE1 == "Completely unpaid" &
+                           #PARTLEAVE1 %in% c("Completely paid", 
                            #"My spouse or partner used both paid and unpaid leave") & 
                            Q2FIELD != "Standalone" & 
                              PARTEMPLOY %in% c("Yes, by someone else", 
